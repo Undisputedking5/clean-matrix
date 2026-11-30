@@ -10,35 +10,17 @@
 <body>
 <!--Navigation bar-->
 <nav class="navbar">
-    <div class="nav-logo">
-        Clean-Matrix
-    </div>
+    <a href="home.html" class="nav-logo">Clean-Matrix</a>
     <ul>
-        <li>
-            <a href="home.html">Home</a>
-        </li>
-        <li>
-            <a href="about.html">About</a>
-        </li>
-        <li>
-            <a href="events.html">Events</a>
-        </li>
-        <li>
-            <a href="gallery.html" aria-current="page">Gallery</a>
-        </li>
-        <li>
-            <a href="contact.html">Contact</a>
-        </li>
-       
-        <li>
-            <a href="testimonials.html">Testimonials</a>
-        </li>
-         <li>
-            <a href="volunteer.html" class="btn-link">Volunteer</a>
-        </li>
-        <li>
-            <a href="faq.html">FAQ</a>
-        </li>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="volunteer.html" class="btn-link">Volunteer</a></li>
     </ul>
 </nav>
 
@@ -88,7 +70,7 @@
 <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox-btn lightbox-close" type="button" aria-label="Close">&times;</button>
     <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
-    <img class="lightbox-img" src="" alt="">
+    <img class="lightbox-img" alt="">
     <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
     <span class="lightbox-count"></span>
 </div>
@@ -107,26 +89,26 @@
         count.textContent = (current + 1) + ' / ' + items.length;
     }
 
-    function open(i) {
+    function openLightbox(i) {
         show(i);
         box.hidden = false;
         document.body.style.overflow = 'hidden';
     }
 
-    function close() {
+    function closeLightbox() {
         box.hidden = true;
         document.body.style.overflow = '';
     }
 
-    items.forEach((img, i) => img.parentElement.addEventListener('click', () => open(i)));
-    box.querySelector('.lightbox-close').addEventListener('click', close);
+    items.forEach((img, i) => img.parentElement.addEventListener('click', () => openLightbox(i)));
+    box.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
     box.querySelector('.lightbox-prev').addEventListener('click', () => show(current - 1));
     box.querySelector('.lightbox-next').addEventListener('click', () => show(current + 1));
-    box.addEventListener('click', e => { if (e.target === box) close(); });
+    box.addEventListener('click', e => { if (e.target === box) closeLightbox(); });
 
     document.addEventListener('keydown', e => {
         if (box.hidden) return;
-        if (e.key === 'Escape') close();
+        if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') show(current - 1);
         if (e.key === 'ArrowRight') show(current + 1);
     });
