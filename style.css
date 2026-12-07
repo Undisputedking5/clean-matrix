@@ -1483,3 +1483,230 @@ nav a.btn-link[aria-current="page"] {
   color: var(--green);
   font-weight: 500;
 }
+
+/* ---------- Site search (injected by site.js) ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-search {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin-left: 1.5rem;
+}
+
+/* Magnifier sits at the right; the box grows leftwards over the links */
+.site-search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%) rotate(-45deg);
+  color: var(--green-deep);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.site-search input {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 0 2.2rem 0 1rem;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  transition: width 0.25s ease, border-color 0.2s, box-shadow 0.2s;
+}
+
+.site-search input::placeholder {
+  color: transparent;
+}
+
+.site-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.site-search.open input {
+  width: 280px;
+  cursor: text;
+}
+
+.site-search.open input::placeholder {
+  color: var(--muted);
+}
+
+.site-search input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(31, 138, 76, 0.15);
+}
+
+nav ul.site-search-results {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(380px, 90vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  display: block;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow), 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 150;
+}
+
+nav ul.site-search-results[hidden] {
+  display: none;
+}
+
+nav .site-search-results a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+nav .site-search-results li.active a,
+nav .site-search-results a:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.site-search-title {
+  display: block;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.site-search-snippet {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.site-search-results mark,
+mark.search-hit {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+mark.search-hit {
+  padding: 0;
+  transition: background-color 1s ease;
+}
+
+mark.search-hit.search-hit-fade {
+  background: transparent;
+}
+
+.site-search-empty {
+  padding: 0.75rem;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Prev / next page arrows (injected by site.js) ---------- */
+.page-pager .pager-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  text-decoration: none;
+  background: var(--green-deep);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(15, 61, 46, 0.25);
+  opacity: 0.88;
+  transition: opacity 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+.page-pager .pager-prev { left: 1.5rem; }
+.page-pager .pager-next { right: 1.5rem; }
+
+.page-pager .pager-btn:hover,
+.page-pager .pager-btn:focus-visible {
+  opacity: 1;
+  background: var(--green);
+}
+
+.page-pager .pager-prev:hover { transform: translateX(-3px); }
+.page-pager .pager-next:hover { transform: translateX(3px); }
+
+.pager-arrow {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--lime);
+}
+
+@media (max-width: 1200px) {
+  .site-search {
+    margin-left: 1rem;
+  }
+}
+
+/* Phones: always a full-width box under the logo */
+@media (max-width: 760px) {
+  .site-search {
+    width: 100%;
+    margin: 0;
+  }
+
+  .site-search input,
+  .site-search.open input {
+    width: 100%;
+    cursor: text;
+  }
+
+  .site-search input::placeholder {
+    color: var(--muted);
+  }
+
+  nav ul.site-search-results {
+    width: 100%;
+  }
+
+  /* Phones: just the arrow, so the buttons cover less content */
+  .page-pager .pager-btn {
+    bottom: 1rem;
+    padding: 0.75rem;
+  }
+
+  .page-pager .pager-prev { left: 1rem; }
+  .page-pager .pager-next { right: 1rem; }
+
+  .pager-label {
+    display: none;
+  }
+}
